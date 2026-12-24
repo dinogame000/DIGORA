@@ -1,0 +1,411 @@
+import { FormEvent, useEffect, useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Circle,
+  Code2,
+  Cpu,
+  Film,
+  Gauge,
+  Instagram,
+  Languages,
+  Layers3,
+  Lightbulb,
+  Linkedin,
+  Mail,
+  Menu,
+  MoveRight,
+  PenTool,
+  Send,
+  Settings2,
+  ShieldCheck,
+  Wrench,
+  X,
+} from 'lucide-react';
+
+type Language = 'en' | 'ar';
+type ProjectFilter = 'all' | 'design' | 'branding' | 'web' | 'development' | 'video';
+const logoPath = '/شعار_ديغورا_النيون_المستقبلي.png';
+
+const copy = {
+  en: {
+    nav: { home: 'Home', services: 'Services', about: 'About', work: 'Selected work', contact: 'Contact' },
+    hero: {
+      eyebrow: 'Independent digital studio · Cairo / Worldwide',
+      title: 'We turn ideas into',
+      titleAccent: 'digital experiences.',
+      body: 'DIGORA blends sharp design, thoughtful technology, and practical support to help ambitious ideas move beautifully forward.',
+      primary: 'Explore services',
+      secondary: 'Start a project',
+      scroll: 'Scroll to explore',
+      note: 'DESIGN. CODE. CREATE.',
+    },
+    services: {
+      eyebrow: 'What we do',
+      title: 'One studio. Every layer of your digital presence.',
+      body: 'From the first sketch to the final launch, we shape identities and digital products that feel clear, useful, and unmistakably yours.',
+      action: 'Request a service',
+      items: [
+        { number: '01', title: 'Graphic design & branding', short: 'Build a visual language people remember.', description: 'Identity systems, campaigns, and interfaces with a clear point of view.', items: ['Logo design', 'Visual identity', 'Social media design', 'UI / UX design', 'Print & advertising'], tone: 'cyan', icon: PenTool },
+        { number: '02', title: 'Video editing & multimedia', short: 'Give your story rhythm, energy, and motion.', description: 'Editorial cuts and motion details built for attention across every screen.', items: ['Professional editing', 'Promotional films', 'Social video', 'Motion graphics', 'Visual effects'], tone: 'purple', icon: Film },
+        { number: '03', title: 'Software & development', short: 'Turn complex ideas into simple experiences.', description: 'Modern websites and tailored digital tools that are made to perform.', items: ['Website development', 'Software solutions', 'Application development', 'UI development', 'Digital products'], tone: 'blue', icon: Code2 },
+        { number: '04', title: 'Technical support', short: 'Keep your tools fast, stable, and ready.', description: 'Friendly hands-on support for the systems your work depends on.', items: ['Windows installation', 'OS setup', 'Software installation', 'Driver setup', 'Troubleshooting'], tone: 'amber', icon: Wrench },
+      ],
+    },
+    about: {
+      eyebrow: 'The DIGORA approach',
+      title: 'More than just digital services.',
+      body: 'We bring creative thinking and technical precision into the same room. The result is work that looks considered, works hard, and makes the next step feel obvious.',
+      manifesto: 'Ideas deserve a place to become real.',
+      stats: [{ value: '04', label: 'creative disciplines' }, { value: '01', label: 'focused partner' }, { value: '∞', label: 'ways to begin' }],
+      action: 'See our capabilities',
+    },
+    work: {
+      eyebrow: 'Selected concepts',
+      title: 'A glimpse of what we could make together.',
+      body: 'A curated set of demonstration concepts showing the range of our thinking. No invented clients, just work made to spark possibilities.',
+      filters: { all: 'All concepts', design: 'Graphic design', branding: 'Branding', web: 'Web design', development: 'Development', video: 'Video editing' },
+      demo: 'Demonstration concept',
+      view: 'View concept',
+    },
+    why: {
+      eyebrow: 'Why DIGORA',
+      title: 'Small studio energy. Serious digital thinking.',
+      items: [
+        { title: 'Creative thinking', body: 'Fresh visual directions that solve the real problem, not just decorate it.', icon: Lightbulb },
+        { title: 'Modern technology', body: 'Thoughtful tools and clean builds that keep your experience quick and adaptable.', icon: Cpu },
+        { title: 'Attention to detail', body: 'The small decisions add up to a product that feels calm, intentional, and premium.', icon: Gauge },
+        { title: 'Customized solutions', body: 'No copy-paste packages. Your context shapes the right answer.', icon: Layers3 },
+        { title: 'Professional quality', body: 'A clear process, reliable communication, and a finish worth showing off.', icon: ShieldCheck },
+        { title: 'Reliable support', body: 'Practical help when the tech gets in the way of the work.', icon: Settings2 },
+      ],
+    },
+    contact: {
+      eyebrow: 'Let’s make the next move',
+      title: 'Have an idea taking shape?',
+      body: 'Tell us what you are building. We will turn your brief into a clear next conversation on WhatsApp.',
+      formTitle: 'Start a project',
+      formBody: 'A few details are enough to open the conversation.',
+      name: 'Full name', namePlaceholder: 'Your name', contact: 'Contact information', contactPlaceholder: 'Phone or email', category: 'Service category', categoryPlaceholder: 'Choose a service', project: 'Project title', projectPlaceholder: 'What are we making?', description: 'Tell us about it', descriptionPlaceholder: 'A short description of your idea, goals, or timeline...', budget: 'Budget (optional)', budgetPlaceholder: 'e.g. 10,000 EGP', send: 'Open WhatsApp', sent: 'WhatsApp message prepared', sentBody: 'Your message is ready to send. We look forward to hearing from you.', required: 'Please complete the required fields.', options: ['Graphic design & branding', 'Video editing & multimedia', 'Software & development', 'Technical support', 'Not sure yet'], whatsapp: 'Chat on WhatsApp', email: 'Email placeholder', social: 'Social channels', emailValue: '[YOUR EMAIL]', note: 'Available for Egypt and online clients worldwide.'
+    },
+    footer: { line: 'Design. Code. Create.', rights: 'An independent creative & technology studio.' },
+  },
+  ar: {
+    nav: { home: 'الرئيسية', services: 'الخدمات', about: 'عن ديغورا', work: 'أعمال مختارة', contact: 'تواصل معنا' },
+    hero: {
+      eyebrow: 'استوديو رقمي مستقل · القاهرة / العالم',
+      title: 'نحوّل الأفكار إلى',
+      titleAccent: 'تجارب رقمية.',
+      body: 'تجمع ديغورا بين التصميم الذكي والتقنية المدروسة والدعم العملي لمساعدة الأفكار الطموحة على التقدم بشكل جميل.',
+      primary: 'اكتشف خدماتنا',
+      secondary: 'ابدأ مشروعاً',
+      scroll: 'استكشف المزيد',
+      note: 'صمّم. برمج. ابتكر.',
+    },
+    services: {
+      eyebrow: 'ماذا نقدم',
+      title: 'استوديو واحد. لكل طبقة من حضورك الرقمي.',
+      body: 'من الفكرة الأولى وحتى الإطلاق النهائي، نبني هويات ومنتجات رقمية واضحة ومفيدة ومعبّرة عنك.',
+      action: 'اطلب خدمة',
+      items: [
+        { number: '01', title: 'التصميم الجرافيكي والهوية', short: 'ابنِ لغة بصرية يتذكرها الناس.', description: 'هويات وحملات وواجهات ذات رؤية واضحة.', items: ['تصميم الشعارات', 'الهوية البصرية', 'تصاميم السوشيال', 'تصميم UI / UX', 'المطبوعات والإعلانات'], tone: 'cyan', icon: PenTool },
+        { number: '02', title: 'المونتاج والوسائط المتعددة', short: 'امنح قصتك إيقاعاً وطاقة وحركة.', description: 'مونتاج وتفاصيل حركية مصممة لجذب الانتباه على كل شاشة.', items: ['مونتاج احترافي', 'فيديوهات ترويجية', 'فيديوهات للسوشيال', 'موشن جرافيك', 'مؤثرات بصرية'], tone: 'purple', icon: Film },
+        { number: '03', title: 'البرمجيات والتطوير', short: 'حوّل الأفكار المعقدة إلى تجارب بسيطة.', description: 'مواقع حديثة وأدوات رقمية مخصصة مصممة للأداء.', items: ['تطوير المواقع', 'حلول برمجية', 'تطوير التطبيقات', 'تطوير الواجهات', 'منتجات رقمية'], tone: 'blue', icon: Code2 },
+        { number: '04', title: 'الدعم التقني', short: 'حافظ على أدواتك سريعة ومستقرة وجاهزة.', description: 'دعم عملي وودود للأنظمة التي يعتمد عليها عملك.', items: ['تثبيت ويندوز', 'إعداد أنظمة التشغيل', 'تثبيت البرامج', 'إعداد التعريفات', 'حل المشكلات'], tone: 'amber', icon: Wrench },
+      ],
+    },
+    about: {
+      eyebrow: 'منهج ديغورا',
+      title: 'أكثر من مجرد خدمات رقمية.',
+      body: 'نجمع التفكير الإبداعي والدقة التقنية في مساحة واحدة. والنتيجة عمل متقن، عملي، ويجعل الخطوة التالية واضحة.',
+      manifesto: 'كل فكرة تستحق مساحة لتصبح حقيقة.',
+      stats: [{ value: '04', label: 'مجالات إبداعية' }, { value: '01', label: 'شريك متكامل' }, { value: '∞', label: 'طرق للبدء' }],
+      action: 'تعرّف على قدراتنا',
+    },
+    work: {
+      eyebrow: 'مفاهيم مختارة',
+      title: 'لمحة عمّا يمكن أن نصنعه معاً.',
+      body: 'مجموعة من المفاهيم التجريبية التي توضح تنوع أفكارنا. لا عملاء وهميين، فقط أعمال تفتح احتمالات جديدة.',
+      filters: { all: 'كل المفاهيم', design: 'تصميم جرافيكي', branding: 'هوية بصرية', web: 'تصميم مواقع', development: 'تطوير', video: 'مونتاج' },
+      demo: 'مفهوم تجريبي',
+      view: 'شاهد المفهوم',
+    },
+    why: {
+      eyebrow: 'لماذا ديغورا',
+      title: 'طاقة استوديو صغير. تفكير رقمي جاد.',
+      items: [
+        { title: 'تفكير إبداعي', body: 'اتجاهات بصرية جديدة تحل المشكلة الحقيقية، لا تزينها فقط.', icon: Lightbulb },
+        { title: 'تقنية حديثة', body: 'أدوات مدروسة وتجارب سريعة ومرنة.', icon: Cpu },
+        { title: 'اهتمام بالتفاصيل', body: 'القرارات الصغيرة تصنع منتجاً هادئاً ومدروساً وفاخراً.', icon: Gauge },
+        { title: 'حلول مخصصة', body: 'لا باقات مكررة. سياقك هو من يصنع الحل المناسب.', icon: Layers3 },
+        { title: 'جودة احترافية', body: 'عملية واضحة وتواصل موثوق ونهاية تستحق العرض.', icon: ShieldCheck },
+        { title: 'دعم موثوق', body: 'مساعدة عملية عندما تقف التقنية في طريق العمل.', icon: Settings2 },
+      ],
+    },
+    contact: {
+      eyebrow: 'لنبدأ الخطوة التالية',
+      title: 'لديك فكرة بدأت تتشكل؟',
+      body: 'أخبرنا بما تبنيه، وسنحوّل وصفك إلى محادثة واضحة على واتساب.',
+      formTitle: 'ابدأ مشروعاً',
+      formBody: 'بضعة تفاصيل تكفي لبدء الحوار.',
+      name: 'الاسم بالكامل', namePlaceholder: 'اكتب اسمك', contact: 'بيانات التواصل', contactPlaceholder: 'الهاتف أو البريد الإلكتروني', category: 'نوع الخدمة', categoryPlaceholder: 'اختر الخدمة', project: 'اسم المشروع', projectPlaceholder: 'ماذا سنصنع؟', description: 'حدثنا عن المشروع', descriptionPlaceholder: 'وصف مختصر لفكرتك أو أهدافك أو الموعد المتوقع...', budget: 'الميزانية (اختياري)', budgetPlaceholder: 'مثال: 10,000 جنيه', send: 'فتح واتساب', sent: 'تم تجهيز رسالة واتساب', sentBody: 'رسالتك جاهزة للإرسال. نتطلع للتواصل معك.', required: 'يرجى إكمال الحقول المطلوبة.', options: ['التصميم والهوية', 'المونتاج والوسائط', 'البرمجيات والتطوير', 'الدعم التقني', 'لست متأكداً بعد'], whatsapp: 'تواصل عبر واتساب', email: 'البريد الإلكتروني', social: 'قنوات التواصل', emailValue: '[YOUR EMAIL]', note: 'متاحون في مصر وللعملاء حول العالم.'
+    },
+    footer: { line: 'صمّم. برمج. ابتكر.', rights: 'استوديو مستقل للإبداع والتقنية.' },
+  },
+} as const;
+
+const projectCards = [
+  { id: 1, title: 'NOVA / identity system', arTitle: 'NOVA / نظام هوية', category: 'branding' as ProjectFilter, tags: ['Branding', 'Strategy'], tone: 'violet', mark: 'N' },
+  { id: 2, title: 'LUMA / editorial motion', arTitle: 'LUMA / حركة تحريرية', category: 'video' as ProjectFilter, tags: ['Motion', 'Film'], tone: 'orange', mark: 'L' },
+  { id: 3, title: 'ORBIS / digital platform', arTitle: 'ORBIS / منصة رقمية', category: 'web' as ProjectFilter, tags: ['Web', 'Product'], tone: 'blue', mark: 'O' },
+  { id: 4, title: 'GRID / interface study', arTitle: 'GRID / دراسة واجهة', category: 'development' as ProjectFilter, tags: ['UI', 'Development'], tone: 'green', mark: 'G' },
+  { id: 5, title: 'FORM / campaign studies', arTitle: 'FORM / دراسات حملة', category: 'design' as ProjectFilter, tags: ['Graphic', 'Campaign'], tone: 'pink', mark: 'F' },
+  { id: 6, title: 'AURA / visual language', arTitle: 'AURA / لغة بصرية', category: 'branding' as ProjectFilter, tags: ['Identity', 'Art direction'], tone: 'cyan', mark: 'A' },
+];
+
+const particles = Array.from({ length: 22 }, (_, index) => ({
+  id: index,
+  left: `${(index * 37) % 100}%`,
+  top: `${(index * 53) % 100}%`,
+  delay: `${(index % 7) * 0.7}s`,
+  size: `${index % 3 === 0 ? 4 : 2}px`,
+}));
+
+function App() {
+  const [language, setLanguage] = useState<Language>('en');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [filter, setFilter] = useState<ProjectFilter>('all');
+  const [loading, setLoading] = useState(true);
+  const [submitted, setSubmitted] = useState(false);
+  const t = copy[language];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoading(false), 1300);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: [0.1, 0.3, 0.6] });
+    sections.forEach((section) => observer.observe(section));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+      revealObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  }, [language]);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    const target = event.currentTarget;
+    const rect = target.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    target.style.setProperty('--pointer-x', `${x}`);
+    target.style.setProperty('--pointer-y', `${y}`);
+  };
+
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get('name') ?? '').trim();
+    const contact = String(form.get('contact') ?? '').trim();
+    const category = String(form.get('category') ?? '').trim();
+    const project = String(form.get('project') ?? '').trim();
+    const description = String(form.get('description') ?? '').trim();
+    const budget = String(form.get('budget') ?? '').trim();
+    if (!name || !contact || !category || !project || !description) {
+      setSubmitted(false);
+      return;
+    }
+    const message = language === 'ar'
+      ? `مرحباً ديغورا، أود مناقشة مشروع جديد.\n\nالاسم: ${name}\nبيانات التواصل: ${contact}\nالخدمة: ${category}\nالمشروع: ${project}\nالتفاصيل: ${description}\nالميزانية: ${budget || 'لم تحدد بعد'}`
+      : `Hello DIGORA, I would like to discuss a new project.\n\nName: ${name}\nContact: ${contact}\nService: ${category}\nProject: ${project}\nDetails: ${description}\nBudget: ${budget || 'Not set yet'}`;
+    window.open(`https://wa.me/201202477813?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
+    event.currentTarget.reset();
+  };
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
+
+  const navItems = [
+    { id: 'home', label: t.nav.home },
+    { id: 'services', label: t.nav.services },
+    { id: 'about', label: t.nav.about },
+    { id: 'work', label: t.nav.work },
+    { id: 'contact', label: t.nav.contact },
+  ];
+  const filters = Object.entries(t.work.filters) as [ProjectFilter, string][];
+  const visibleProjects = filter === 'all' ? projectCards : projectCards.filter((project) => project.category === filter);
+
+  return (
+    <div className="site-shell">
+      <div className={`loading-screen ${loading ? 'is-loading' : 'is-loaded'}`} aria-hidden={!loading}>
+        <div className="loader-mark"><span>D</span></div>
+        <div className="loader-word">DIGORA</div>
+        <div className="loader-line"><span /></div>
+      </div>
+
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+        <button className="brand-lockup" onClick={() => scrollTo('home')} aria-label="DIGORA home">
+          <span className="brand-icon">D</span>
+          <span className="brand-name">DIGORA</span>
+        </button>
+        <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <button key={item.id} className={activeSection === item.id ? 'is-active' : ''} onClick={() => scrollTo(item.id)}>{item.label}</button>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <button className="language-toggle" onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')} aria-label="Switch language">
+            <Languages size={16} /> <span>{language === 'en' ? 'AR' : 'EN'}</span>
+          </button>
+          <button className="header-cta" onClick={() => scrollTo('contact')}><span>{language === 'en' ? 'Start a project' : 'ابدأ مشروعاً'}</span><ArrowUpRight size={16} /></button>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <div className="hero-grid" />
+          <div className="hero-glow hero-glow-one" />
+          <div className="hero-glow hero-glow-two" />
+          <div className="particle-field" aria-hidden="true">{particles.map((particle) => <i key={particle.id} style={{ left: particle.left, top: particle.top, width: particle.size, height: particle.size, animationDelay: particle.delay }} />)}</div>
+          <div className="hero-content page-width">
+            <div className="hero-copy" data-reveal>
+              <div className="eyebrow"><span className="eyebrow-dot" />{t.hero.eyebrow}</div>
+              <p className="hero-note">{t.hero.note}</p>
+              <h1>{t.hero.title}<br /><em>{t.hero.titleAccent}</em></h1>
+              <p className="hero-description">{t.hero.body}</p>
+              <div className="hero-actions">
+                <button className="button button-primary" onClick={() => scrollTo('services')}>{t.hero.primary}<ArrowUpRight size={18} /></button>
+                <button className="button button-ghost" onClick={() => scrollTo('contact')}>{t.hero.secondary}<MoveRight size={18} /></button>
+              </div>
+              <div className="hero-footnote"><span>EG / 2024—25</span><span className="footnote-line" /><span>{language === 'en' ? 'Independent by design' : 'استقلال في كل تفاصيلنا'}</span></div>
+            </div>
+            <div className="hero-visual" onPointerMove={handlePointerMove} data-reveal>
+              <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
+              <div className="visual-ring ring-one" /><div className="visual-ring ring-two" />
+              <div className="visual-core"><div className="core-face">D</div><div className="core-shine" /></div>
+              <div className="visual-satellite satellite-one"><Circle size={8} fill="currentColor" /></div>
+              <div className="visual-satellite satellite-two"><Circle size={5} fill="currentColor" /></div>
+              <div className="visual-label label-top">DIGITAL<br /><strong>MATTER</strong></div>
+              <div className="visual-label label-bottom">C / 01 <span>∞</span></div>
+              <div className="visual-image"><img src={logoPath} alt="DIGORA logo" /></div>
+            </div>
+          </div>
+          <button className="scroll-cue" onClick={() => scrollTo('services')}><span>{t.hero.scroll}</span><ArrowDownRight size={17} /></button>
+        </section>
+
+        <section id="services" className="section services-section">
+          <div className="page-width">
+            <div className="section-heading split-heading" data-reveal>
+              <div><div className="eyebrow"><span className="eyebrow-dot" />{t.services.eyebrow}</div><h2>{t.services.title}</h2></div>
+              <p>{t.services.body}</p>
+            </div>
+            <div className="services-list">
+              {t.services.items.map((service, index) => {
+                const Icon = service.icon;
+                return <article key={service.number} className={`service-row service-${service.tone}`} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
+                  <div className="service-number">{service.number}</div>
+                  <div className="service-icon"><Icon size={25} strokeWidth={1.4} /></div>
+                  <div className="service-main"><h3>{service.title}</h3><p className="service-short">{service.short}</p><p className="service-description">{service.description}</p></div>
+                  <div className="service-list-items">{service.items.map((item) => <span key={item}><Check size={13} />{item}</span>)}</div>
+                  <button className="service-action" onClick={() => scrollTo('contact')} aria-label={`${t.services.action}: ${service.title}`}><span>{t.services.action}</span><ArrowUpRight size={18} /></button>
+                </article>;
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section about-section">
+          <div className="about-noise" />
+          <div className="page-width about-layout">
+            <div className="about-art" data-reveal onPointerMove={handlePointerMove}>
+              <div className="art-index">/ 002 — METHOD</div>
+              <div className="art-words"><span>IDEA</span><span>INTO</span><span>FORM</span></div>
+              <div className="art-arc arc-a" /><div className="art-arc arc-b" /><div className="art-square" /><div className="art-cross">+</div>
+              <div className="art-caption">CREATIVE<br />TECHNOLOGY<br />STUDIO</div>
+            </div>
+            <div className="about-copy" data-reveal>
+              <div className="eyebrow"><span className="eyebrow-dot" />{t.about.eyebrow}</div>
+              <h2>{t.about.title}</h2>
+              <p className="about-body">{t.about.body}</p>
+              <div className="manifesto">“{t.about.manifesto}”</div>
+              <div className="about-stats">{t.about.stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
+              <button className="text-link" onClick={() => scrollTo('work')}>{t.about.action}<ArrowUpRight size={17} /></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section work-section">
+          <div className="page-width">
+            <div className="section-heading work-heading" data-reveal>
+              <div><div className="eyebrow"><span className="eyebrow-dot" />{t.work.eyebrow}</div><h2>{t.work.title}</h2></div>
+              <p>{t.work.body}</p>
+            </div>
+            <div className="filter-bar" data-reveal>{filters.map(([key, label]) => <button key={key} className={filter === key ? 'is-selected' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>
+            <div className="portfolio-grid" key={filter}>
+              {visibleProjects.map((project, index) => <article className={`project-card project-${project.tone}`} key={project.id} data-reveal style={{ transitionDelay: `${index * 70}ms` }}>
+                <div className="project-art"><div className="project-grid-lines" /><div className="project-mark">{project.mark}</div><div className="project-orb" /><span className="project-stamp">DG / 0{project.id}</span></div>
+                <div className="project-info"><div><span className="project-demo">{t.work.demo}</span><h3>{language === 'en' ? project.title : project.arTitle}</h3><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className="round-arrow" aria-label={`${t.work.view}: ${project.title}`} onClick={() => scrollTo('contact')}><ArrowUpRight size={18} /></button></div>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="section why-section">
+          <div className="page-width">
+            <div className="section-heading why-heading" data-reveal><div><div className="eyebrow"><span className="eyebrow-dot" />{t.why.eyebrow}</div><h2>{t.why.title}</h2></div></div>
+            <div className="why-grid">{t.why.items.map((item, index) => { const Icon = item.icon; return <article className="why-item" key={item.title} data-reveal style={{ transitionDelay: `${index * 60}ms` }}><div className="why-top"><span className="why-number">0{index + 1}</span><Icon size={22} strokeWidth={1.5} /></div><h3>{item.title}</h3><p>{item.body}</p></article>; })}</div>
+          </div>
+        </section>
+
+        <section id="contact" className="section contact-section">
+          <div className="contact-glow" />
+          <div className="page-width contact-layout">
+            <div className="contact-intro" data-reveal><div className="eyebrow"><span className="eyebrow-dot" />{t.contact.eyebrow}</div><h2>{t.contact.title}</h2><p>{t.contact.body}</p><div className="contact-direct"><a href="https://wa.me/201202477813" target="_blank" rel="noreferrer"><span className="direct-icon">↗</span><span><small>{t.contact.whatsapp}</small><strong>+20 120 247 7813</strong></span></a><div className="direct-details"><span>{t.contact.email}</span><strong>{t.contact.emailValue}</strong></div><div className="direct-details"><span>{t.contact.social}</span><strong>Instagram · LinkedIn</strong></div></div><p className="availability"><span className="availability-dot" />{t.contact.note}</p></div>
+            <form className="project-form" onSubmit={handleFormSubmit} data-reveal>
+              <div className="form-heading"><span>{t.contact.formTitle}</span><p>{t.contact.formBody}</p></div>
+              <div className="form-grid"><label>{t.contact.name}<input name="name" placeholder={t.contact.namePlaceholder} required /></label><label>{t.contact.contact}<input name="contact" placeholder={t.contact.contactPlaceholder} required /></label></div>
+              <div className="form-grid"><label>{t.contact.category}<span className="select-wrap"><select name="category" defaultValue="" required><option value="" disabled>{t.contact.categoryPlaceholder}</option>{t.contact.options.map((option) => <option key={option}>{option}</option>)}</select><ChevronDown size={16} /></span></label><label>{t.contact.project}<input name="project" placeholder={t.contact.projectPlaceholder} required /></label></div>
+              <label>{t.contact.description}<textarea name="description" placeholder={t.contact.descriptionPlaceholder} rows={4} required /></label>
+              <label>{t.contact.budget}<input name="budget" placeholder={t.contact.budgetPlaceholder} /></label>
+              <button type="submit" className="submit-button"><span>{t.contact.send}</span><Send size={17} /></button>
+              {submitted && <div className="form-success"><Check size={16} /><span><strong>{t.contact.sent}</strong>{t.contact.sentBody}</span></div>}
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer"><div className="page-width footer-inner"><div className="footer-brand"><span className="brand-icon">D</span><strong>DIGORA</strong><span>{t.footer.rights}</span></div><p>{t.footer.line} <span>© 2024—25</span></p><div className="footer-links"><a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a><a href="mailto:[YOUR EMAIL]" aria-label="Email"><Mail size={18} /></a></div></div></footer>
+    </div>
+  );
+}
+
+export default App;
