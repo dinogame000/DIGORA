@@ -7,6 +7,7 @@ import {
   Circle,
   Code2,
   Cpu,
+  Facebook,
   Film,
   Gauge,
   Instagram,
@@ -16,6 +17,7 @@ import {
   Linkedin,
   Mail,
   Menu,
+  MessageCircle,
   MoveRight,
   PenTool,
   Send,
@@ -105,7 +107,7 @@ const copy = {
       body: 'Tell us what you are building. We will turn your brief into a clear next conversation on WhatsApp.',
       formTitle: 'Start a project',
       formBody: 'A few details are enough to open the conversation.',
-      name: 'Full name', namePlaceholder: 'Your name', contact: 'Contact information', contactPlaceholder: 'Phone or email', category: 'Service category', categoryPlaceholder: 'Choose a service', project: 'Project title', projectPlaceholder: 'What are we making?', description: 'Tell us about it', descriptionPlaceholder: 'A short description of your idea, goals, or timeline...', budget: 'Budget (optional)', budgetPlaceholder: 'e.g. 10,000 EGP', send: 'Open WhatsApp', sent: 'WhatsApp message prepared', sentBody: 'Your message is ready to send. We look forward to hearing from you.', required: 'Please complete the required fields.', whatsapp: 'Chat on WhatsApp', email: 'Email placeholder', social: 'Social channels', emailValue: '[YOUR EMAIL]', note: 'Available for Egypt and online clients worldwide.'
+      name: 'Full name', namePlaceholder: 'Your name', contact: 'Contact information', contactPlaceholder: 'Phone or email', category: 'Service category', categoryPlaceholder: 'Choose a service', project: 'Project title', projectPlaceholder: 'What are we making?', description: 'Tell us about it', descriptionPlaceholder: 'A short description of your idea, goals, or timeline...', budget: 'Budget (optional)', budgetPlaceholder: 'e.g. 10,000 EGP', send: 'Open WhatsApp', sent: 'WhatsApp message prepared', sentBody: 'Your message is ready to send. We look forward to hearing from you.', required: 'Please complete the required fields.', whatsappOne: 'WhatsApp contact 1', whatsappTwo: 'WhatsApp contact 2', email: 'Email placeholder', social: 'Social channels', whatsappChannel: 'WhatsApp Channel', facebookPage: 'Facebook Page', emailValue: '[YOUR EMAIL]', note: 'Available for Egypt and online clients worldwide.'
     },
     footer: { line: 'Design. Code. Create.', rights: 'An independent creative & technology studio.' },
   },
@@ -167,7 +169,7 @@ const copy = {
       body: 'أخبرنا بما تبنيه، وسنحوّل وصفك إلى محادثة واضحة على واتساب.',
       formTitle: 'ابدأ مشروعاً',
       formBody: 'بضعة تفاصيل تكفي لبدء الحوار.',
-      name: 'الاسم بالكامل', namePlaceholder: 'اكتب اسمك', contact: 'بيانات التواصل', contactPlaceholder: 'الهاتف أو البريد الإلكتروني', category: 'نوع الخدمة', categoryPlaceholder: 'اختر الخدمة', project: 'اسم المشروع', projectPlaceholder: 'ماذا سنصنع؟', description: 'حدثنا عن المشروع', descriptionPlaceholder: 'وصف مختصر لفكرتك أو أهدافك أو الموعد المتوقع...', budget: 'الميزانية (اختياري)', budgetPlaceholder: 'مثال: 10,000 جنيه', send: 'فتح واتساب', sent: 'تم تجهيز رسالة واتساب', sentBody: 'رسالتك جاهزة للإرسال. نتطلع للتواصل معك.', required: 'يرجى إكمال الحقول المطلوبة.', whatsapp: 'تواصل عبر واتساب', email: 'البريد الإلكتروني', social: 'قنوات التواصل', emailValue: '[YOUR EMAIL]', note: 'متاحون في مصر وللعملاء حول العالم.'
+      name: 'الاسم بالكامل', namePlaceholder: 'اكتب اسمك', contact: 'بيانات التواصل', contactPlaceholder: 'الهاتف أو البريد الإلكتروني', category: 'نوع الخدمة', categoryPlaceholder: 'اختر الخدمة', project: 'اسم المشروع', projectPlaceholder: 'ماذا سنصنع؟', description: 'حدثنا عن المشروع', descriptionPlaceholder: 'وصف مختصر لفكرتك أو أهدافك أو الموعد المتوقع...', budget: 'الميزانية (اختياري)', budgetPlaceholder: 'مثال: 10,000 جنيه', send: 'فتح واتساب', sent: 'تم تجهيز رسالة واتساب', sentBody: 'رسالتك جاهزة للإرسال. نتطلع للتواصل معك.', required: 'يرجى إكمال الحقول المطلوبة.', whatsappOne: 'واتساب 1', whatsappTwo: 'واتساب 2', email: 'البريد الإلكتروني', social: 'قنوات التواصل', whatsappChannel: 'قناة واتساب', facebookPage: 'صفحة فيسبوك', emailValue: '[YOUR EMAIL]', note: 'متاحون في مصر وللعملاء حول العالم.'
     },
     footer: { line: 'صمّم. برمج. ابتكر.', rights: 'استوديو مستقل للإبداع والتقنية.' },
   },
@@ -435,7 +437,7 @@ function App() {
         <section id="contact" className="section contact-section">
           <div className="contact-glow" />
           <div className="page-width contact-layout">
-            <div className="contact-intro" data-reveal><div className="eyebrow"><span className="eyebrow-dot" />{t.contact.eyebrow}</div><h2>{t.contact.title}</h2><p>{t.contact.body}</p><div className="contact-direct"><a href="https://wa.me/201202477813" target="_blank" rel="noreferrer"><span className="direct-icon">↗</span><span><small>{t.contact.whatsapp}</small><strong>+20 120 247 7813</strong></span></a><div className="direct-details"><span>{t.contact.email}</span><strong>{t.contact.emailValue}</strong></div><div className="direct-details"><span>{t.contact.social}</span><strong>Instagram · LinkedIn</strong></div></div><p className="availability"><span className="availability-dot" />{t.contact.note}</p></div>
+            <div className="contact-intro" data-reveal><div className="eyebrow"><span className="eyebrow-dot" />{t.contact.eyebrow}</div><h2>{t.contact.title}</h2><p>{t.contact.body}</p><div className="contact-direct"><div className="direct-whatsapp-group"><a className="direct-contact" href="https://wa.me/201202477813" target="_blank" rel="noreferrer"><span className="direct-icon"><MessageCircle size={17} strokeWidth={2} /></span><span><small>{t.contact.whatsappOne}</small><strong>+20 120 247 7813</strong></span></a><a className="direct-contact" href="https://wa.me/201220933183" target="_blank" rel="noreferrer"><span className="direct-icon second-whatsapp"><MessageCircle size={17} strokeWidth={2} /></span><span><small>{t.contact.whatsappTwo}</small><strong>+20 122 093 3183</strong></span></a></div><div className="direct-details"><span>{t.contact.email}</span><strong>{t.contact.emailValue}</strong></div><div className="direct-details"><span>{t.contact.social}</span><div className="social-links"><a href="https://whatsapp.com/channel/0029Vb9UhPpA89Midjq7bV2l" target="_blank" rel="noreferrer"><MessageCircle size={15} /><strong>{t.contact.whatsappChannel}</strong></a><a href="https://www.facebook.com/share/1c59Bo4Pay/" target="_blank" rel="noreferrer"><Facebook size={15} /><strong>{t.contact.facebookPage}</strong></a></div></div></div><p className="availability"><span className="availability-dot" />{t.contact.note}</p></div>
             <form className="project-form" onSubmit={handleFormSubmit} data-reveal>
               <div className="form-heading"><span>{t.contact.formTitle}</span><p>{t.contact.formBody}</p></div>
               <div className="form-grid"><label>{t.contact.name}<input name="name" placeholder={t.contact.namePlaceholder} required /></label><label>{t.contact.contact}<input name="contact" placeholder={t.contact.contactPlaceholder} required /></label></div>
