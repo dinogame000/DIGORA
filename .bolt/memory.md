@@ -21,21 +21,24 @@
 - Interactions: scroll reveals, smooth scrolling, magnetic/tilt effects, mouse-following visuals, loading screen with logo; intentional and restrained, never distracting.
 - Scroll-aware nav (transparent → solid dark), active section indicators, mobile menu, DIGORA logo on the left.
 - Responsive across desktop/tablet/mobile; respect `prefers-reduced-motion`; lightweight fallbacks where 3D rendering is unavailable.
-- Implementation note: 3D-style visuals achieved with CSS rather than heavy runtime dependencies (Three.js/GSAP not installed per no-unnecessary-deps constraint).
+- 3D-style visuals done with CSS, not heavy runtime deps (no Three.js/GSAP).
+- Portfolio previews carry a DIGORA logo watermark: the actual brand logo asset (geometric D symbol), ~15–20% opacity (implemented ~18%), overlaid on every preview, subtle diagonal/repeated placement, original proportions and colors preserved; no generic letter-D placeholder.
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React, JSX, Tailwind, lucide-react icons, `@/` path alias (per `.bolt/prompt` global instructions).
-- No backend: project request form validates client-side, then opens pre-filled WhatsApp chat via `https://wa.me/201202477813`.
+- No backend: project request form validates client-side, then opens a pre-filled WhatsApp chat.
+- Service selection uses stable service keys (not display text or array index) driving both the dropdown and phone routing; exact five-option order is fixed everywhere: Graphic Design & Visual Identity (التصميم والهوية), Video Editing & Multimedia (المونتاج والوسائط), Software & Development (البرمجيات والتطوير), Technical Support (الدعم التقني), I'm Not Sure Yet (لست متأكد بعد).
+- WhatsApp routing by service key: Software & Development and Technical Support → 201202477813; Graphic Design, Video Editing, and "I'm Not Sure Yet" → 201220933183. WhatsApp message includes the selected service label (EN/AR) plus all customer info.
 - Bilingual EN/AR with language switcher; Arabic uses RTL layout and an appropriate Arabic font; all content translated.
 - Contact email is a `[YOUR EMAIL]` placeholder awaiting the real address; social links are placeholders.
 - Portfolio samples clearly marked as demo concepts, not client work.
-- Build verified: lint, type check, and production build pass; mobile RTL menu alignment addressed.
+- Build verified: lint, type check, production build, and per-option routing/watermark checks pass; existing design, colors, animations, and layout preserved during corrections.
 
 ## Open questions & assumptions
 
 - Real contact email and social media URLs not yet provided.
-- WhatsApp number (+201202477813) assumed correct as the sole intake/contact channel.
+- Both WhatsApp numbers (201202477813, 201220933183) assumed correct as the intake/contact channels; no other contact channel exists.
 - Portfolio will eventually need real case studies to replace demo concepts.
 - Exact Arabic font choice may warrant user confirmation.
 - Possible future enhancement: true WebGL 3D hero if performance budget allows.
