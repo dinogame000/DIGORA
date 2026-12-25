@@ -173,14 +173,40 @@ const copy = {
   },
 } as const;
 
-const projectCards = [
-  { id: 1, title: 'NOVA / identity system', arTitle: 'NOVA / نظام هوية', category: 'branding' as ProjectFilter, tags: ['Branding', 'Strategy'], tone: 'violet', mark: 'N' },
-  { id: 2, title: 'LUMA / editorial motion', arTitle: 'LUMA / حركة تحريرية', category: 'video' as ProjectFilter, tags: ['Motion', 'Film'], tone: 'orange', mark: 'L' },
-  { id: 3, title: 'ORBIS / digital platform', arTitle: 'ORBIS / منصة رقمية', category: 'web' as ProjectFilter, tags: ['Web', 'Product'], tone: 'blue', mark: 'O' },
-  { id: 4, title: 'GRID / interface study', arTitle: 'GRID / دراسة واجهة', category: 'development' as ProjectFilter, tags: ['UI', 'Development'], tone: 'green', mark: 'G' },
-  { id: 5, title: 'FORM / campaign studies', arTitle: 'FORM / دراسات حملة', category: 'design' as ProjectFilter, tags: ['Graphic', 'Campaign'], tone: 'pink', mark: 'F' },
-  { id: 6, title: 'AURA / visual language', arTitle: 'AURA / لغة بصرية', category: 'branding' as ProjectFilter, tags: ['Identity', 'Art direction'], tone: 'cyan', mark: 'A' },
+type ProjectVisual = 'identity' | 'restaurant' | 'campaign' | 'tech' | 'motion' | 'website' | 'mobile' | 'dashboard';
+type ProjectCard = { id: number; title: string; arTitle: string; category: ProjectFilter; tags: string[]; tone: string; visual: ProjectVisual };
+
+const projectCards: ProjectCard[] = [
+  { id: 1, title: 'FORMA / visual identity', arTitle: 'FORMA / هوية بصرية', category: 'branding', tags: ['Branding', 'Identity'], tone: 'violet', visual: 'identity' },
+  { id: 2, title: 'MESA / dining culture', arTitle: 'MESA / ثقافة الطعام', category: 'branding', tags: ['Restaurant', 'Print'], tone: 'orange', visual: 'restaurant' },
+  { id: 3, title: 'MOVE / social campaign', arTitle: 'MOVE / حملة اجتماعية', category: 'design', tags: ['Campaign', 'Social'], tone: 'pink', visual: 'campaign' },
+  { id: 4, title: 'NEXA / technology identity', arTitle: 'NEXA / هوية تقنية', category: 'branding', tags: ['Technology', 'Logo'], tone: 'blue', visual: 'tech' },
+  { id: 5, title: 'PULSE / launch film', arTitle: 'PULSE / فيديو إطلاق', category: 'video', tags: ['Video', 'Motion'], tone: 'purple', visual: 'motion' },
+  { id: 6, title: 'LUMA / digital experience', arTitle: 'LUMA / تجربة رقمية', category: 'web', tags: ['Web', 'UI / UX'], tone: 'cyan', visual: 'website' },
+  { id: 7, title: 'MIRA / mobile companion', arTitle: 'MIRA / تطبيق جوال', category: 'web', tags: ['Mobile', 'Product'], tone: 'green', visual: 'mobile' },
+  { id: 8, title: 'ATLAS / product dashboard', arTitle: 'ATLAS / لوحة منتجات', category: 'development', tags: ['Software', 'Dashboard'], tone: 'amber', visual: 'dashboard' },
 ];
+
+function ProjectArtwork({ visual }: { visual: ProjectVisual }) {
+  switch (visual) {
+    case 'identity':
+      return <div className="project-artwork artwork-identity" aria-hidden="true"><div className="identity-grid" /><div className="identity-disc" /><div className="identity-word">FORMA</div><span className="identity-line">OBJECT / 001</span><span className="identity-corner">F—24</span></div>;
+    case 'restaurant':
+      return <div className="project-artwork artwork-restaurant" aria-hidden="true"><div className="restaurant-plate"><span>MESA</span></div><div className="restaurant-menu"><span>DINING / CULTURE</span><i /><i /><i /></div><div className="restaurant-leaf leaf-one" /><div className="restaurant-leaf leaf-two" /><span className="restaurant-number">02</span></div>;
+    case 'campaign':
+      return <div className="project-artwork artwork-campaign" aria-hidden="true"><div className="campaign-sun" /><div className="campaign-copy"><span>MOVE</span><strong>MORE</strong></div><div className="campaign-bar bar-one" /><div className="campaign-bar bar-two" /><div className="campaign-sticker">GO / GO / GO</div><span className="campaign-foot">SOCIAL STUDY — 03</span></div>;
+    case 'tech':
+      return <div className="project-artwork artwork-tech" aria-hidden="true"><div className="tech-orbit orbit-a" /><div className="tech-orbit orbit-b" /><div className="tech-word">NEXA<span>+</span></div><div className="tech-signal"><i /><i /><i /><i /></div><span className="tech-code">SYSTEM / 04<br />CONNECTED BY DESIGN</span></div>;
+    case 'motion':
+      return <div className="project-artwork artwork-motion" aria-hidden="true"><div className="motion-frame frame-one" /><div className="motion-frame frame-two" /><div className="motion-play">▶</div><div className="motion-word">PULSE</div><div className="motion-timeline"><span /><span /><span /><span /></div><span className="motion-time">00:24 / 01:12</span></div>;
+    case 'website':
+      return <div className="project-artwork artwork-website" aria-hidden="true"><div className="browser-bar"><span /><span /><span /><b>LUMA.STUDIO</b></div><div className="website-hero"><small>NEW / DIGITAL MATTER</small><strong>Shape the<br />next signal.</strong><i /></div><div className="website-cards"><span /><span /><span /></div></div>;
+    case 'mobile':
+      return <div className="project-artwork artwork-mobile" aria-hidden="true"><div className="mobile-phone"><div className="mobile-notch" /><span className="mobile-greeting">GOOD<br /><b>MORNING</b></span><div className="mobile-ring" /><div className="mobile-card"><small>YOUR FOCUS</small><strong>82%</strong><span /></div><div className="mobile-nav"><i /><i /><i /><i /></div></div><span className="mobile-label">MIRA / 07</span></div>;
+    case 'dashboard':
+      return <div className="project-artwork artwork-dashboard" aria-hidden="true"><div className="dashboard-sidebar"><i /><i /><i /><i /></div><div className="dashboard-header"><span>ATLAS / OVERVIEW</span><b>● LIVE</b></div><div className="dashboard-stats"><span><small>REVENUE</small><strong>$84.2k</strong></span><span><small>GROWTH</small><strong>+24%</strong></span></div><div className="dashboard-chart"><i /><i /><i /><i /><i /><i /><i /></div><span className="dashboard-label">PRODUCT SYSTEM / 08</span></div>;
+  }
+}
 
 const particles = Array.from({ length: 22 }, (_, index) => ({
   id: index,
@@ -392,7 +418,7 @@ function App() {
             <div className="filter-bar" data-reveal>{filters.map(([key, label]) => <button key={key} className={filter === key ? 'is-selected' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>
             <div className="portfolio-grid" key={filter}>
               {visibleProjects.map((project, index) => <article className={`project-card project-${project.tone}`} key={project.id} data-reveal style={{ transitionDelay: `${index * 70}ms` }}>
-                <div className="project-art"><div className="project-grid-lines" /><div className="project-mark">{project.mark}</div><div className="project-watermark" aria-hidden="true"><img src={logoPath} alt="" /></div><div className="project-orb" /><span className="project-stamp">DG / 0{project.id}</span></div>
+                <div className="project-art"><ProjectArtwork visual={project.visual} /><div className="project-grid-lines" /><div className="project-watermark" aria-hidden="true"><img src={logoPath} alt="" /></div><div className="project-orb" /><span className="project-stamp">DG / 0{project.id}</span></div>
                 <div className="project-info"><div><span className="project-demo">{t.work.demo}</span><h3>{language === 'en' ? project.title : project.arTitle}</h3><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className="round-arrow" aria-label={`${t.work.view}: ${project.title}`} onClick={() => scrollTo('contact')}><ArrowUpRight size={18} /></button></div>
               </article>)}
             </div>
