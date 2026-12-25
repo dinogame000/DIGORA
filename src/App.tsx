@@ -28,6 +28,23 @@ import {
 type Language = 'en' | 'ar';
 type ProjectFilter = 'all' | 'design' | 'branding' | 'web' | 'development' | 'video';
 const logoPath = '/شعار_ديغورا_النيون_المستقبلي.png';
+type ServiceOptionKey = 'graphic' | 'video' | 'software' | 'support' | 'unsure';
+
+const serviceOptions = [
+  { key: 'graphic', en: 'Graphic Design & Visual Identity', ar: 'التصميم والهوية' },
+  { key: 'video', en: 'Video Editing & Multimedia', ar: 'المونتاج والوسائط' },
+  { key: 'software', en: 'Software & Development', ar: 'البرمجيات والتطوير' },
+  { key: 'support', en: 'Technical Support', ar: 'الدعم التقني' },
+  { key: 'unsure', en: "I'm Not Sure Yet", ar: 'لست متأكد بعد' },
+] as const;
+
+const servicePhoneNumbers: Record<ServiceOptionKey, string> = {
+  graphic: '201220933183',
+  video: '201220933183',
+  software: '201202477813',
+  support: '201202477813',
+  unsure: '201220933183',
+};
 
 const copy = {
   en: {
@@ -88,7 +105,7 @@ const copy = {
       body: 'Tell us what you are building. We will turn your brief into a clear next conversation on WhatsApp.',
       formTitle: 'Start a project',
       formBody: 'A few details are enough to open the conversation.',
-      name: 'Full name', namePlaceholder: 'Your name', contact: 'Contact information', contactPlaceholder: 'Phone or email', category: 'Service category', categoryPlaceholder: 'Choose a service', project: 'Project title', projectPlaceholder: 'What are we making?', description: 'Tell us about it', descriptionPlaceholder: 'A short description of your idea, goals, or timeline...', budget: 'Budget (optional)', budgetPlaceholder: 'e.g. 10,000 EGP', send: 'Open WhatsApp', sent: 'WhatsApp message prepared', sentBody: 'Your message is ready to send. We look forward to hearing from you.', required: 'Please complete the required fields.', options: ['Graphic design & branding', 'Video editing & multimedia', 'Software & development', 'Technical support', 'Not sure yet'], whatsapp: 'Chat on WhatsApp', email: 'Email placeholder', social: 'Social channels', emailValue: '[YOUR EMAIL]', note: 'Available for Egypt and online clients worldwide.'
+      name: 'Full name', namePlaceholder: 'Your name', contact: 'Contact information', contactPlaceholder: 'Phone or email', category: 'Service category', categoryPlaceholder: 'Choose a service', project: 'Project title', projectPlaceholder: 'What are we making?', description: 'Tell us about it', descriptionPlaceholder: 'A short description of your idea, goals, or timeline...', budget: 'Budget (optional)', budgetPlaceholder: 'e.g. 10,000 EGP', send: 'Open WhatsApp', sent: 'WhatsApp message prepared', sentBody: 'Your message is ready to send. We look forward to hearing from you.', required: 'Please complete the required fields.', whatsapp: 'Chat on WhatsApp', email: 'Email placeholder', social: 'Social channels', emailValue: '[YOUR EMAIL]', note: 'Available for Egypt and online clients worldwide.'
     },
     footer: { line: 'Design. Code. Create.', rights: 'An independent creative & technology studio.' },
   },
@@ -150,7 +167,7 @@ const copy = {
       body: 'أخبرنا بما تبنيه، وسنحوّل وصفك إلى محادثة واضحة على واتساب.',
       formTitle: 'ابدأ مشروعاً',
       formBody: 'بضعة تفاصيل تكفي لبدء الحوار.',
-      name: 'الاسم بالكامل', namePlaceholder: 'اكتب اسمك', contact: 'بيانات التواصل', contactPlaceholder: 'الهاتف أو البريد الإلكتروني', category: 'نوع الخدمة', categoryPlaceholder: 'اختر الخدمة', project: 'اسم المشروع', projectPlaceholder: 'ماذا سنصنع؟', description: 'حدثنا عن المشروع', descriptionPlaceholder: 'وصف مختصر لفكرتك أو أهدافك أو الموعد المتوقع...', budget: 'الميزانية (اختياري)', budgetPlaceholder: 'مثال: 10,000 جنيه', send: 'فتح واتساب', sent: 'تم تجهيز رسالة واتساب', sentBody: 'رسالتك جاهزة للإرسال. نتطلع للتواصل معك.', required: 'يرجى إكمال الحقول المطلوبة.', options: ['التصميم والهوية', 'المونتاج والوسائط', 'البرمجيات والتطوير', 'الدعم التقني', 'لست متأكداً بعد'], whatsapp: 'تواصل عبر واتساب', email: 'البريد الإلكتروني', social: 'قنوات التواصل', emailValue: '[YOUR EMAIL]', note: 'متاحون في مصر وللعملاء حول العالم.'
+      name: 'الاسم بالكامل', namePlaceholder: 'اكتب اسمك', contact: 'بيانات التواصل', contactPlaceholder: 'الهاتف أو البريد الإلكتروني', category: 'نوع الخدمة', categoryPlaceholder: 'اختر الخدمة', project: 'اسم المشروع', projectPlaceholder: 'ماذا سنصنع؟', description: 'حدثنا عن المشروع', descriptionPlaceholder: 'وصف مختصر لفكرتك أو أهدافك أو الموعد المتوقع...', budget: 'الميزانية (اختياري)', budgetPlaceholder: 'مثال: 10,000 جنيه', send: 'فتح واتساب', sent: 'تم تجهيز رسالة واتساب', sentBody: 'رسالتك جاهزة للإرسال. نتطلع للتواصل معك.', required: 'يرجى إكمال الحقول المطلوبة.', whatsapp: 'تواصل عبر واتساب', email: 'البريد الإلكتروني', social: 'قنوات التواصل', emailValue: '[YOUR EMAIL]', note: 'متاحون في مصر وللعملاء حول العالم.'
     },
     footer: { line: 'صمّم. برمج. ابتكر.', rights: 'استوديو مستقل للإبداع والتقنية.' },
   },
@@ -232,18 +249,21 @@ function App() {
     const form = new FormData(event.currentTarget);
     const name = String(form.get('name') ?? '').trim();
     const contact = String(form.get('contact') ?? '').trim();
-    const category = String(form.get('category') ?? '').trim();
+    const categoryKey = String(form.get('category') ?? '') as ServiceOptionKey;
+    const selectedService = serviceOptions.find((option) => option.key === categoryKey);
     const project = String(form.get('project') ?? '').trim();
     const description = String(form.get('description') ?? '').trim();
     const budget = String(form.get('budget') ?? '').trim();
-    if (!name || !contact || !category || !project || !description) {
+    if (!name || !contact || !selectedService || !project || !description) {
       setSubmitted(false);
       return;
     }
+    const serviceLabel = `${selectedService.en} (${selectedService.ar})`;
     const message = language === 'ar'
-      ? `مرحباً ديغورا، أود مناقشة مشروع جديد.\n\nالاسم: ${name}\nبيانات التواصل: ${contact}\nالخدمة: ${category}\nالمشروع: ${project}\nالتفاصيل: ${description}\nالميزانية: ${budget || 'لم تحدد بعد'}`
-      : `Hello DIGORA, I would like to discuss a new project.\n\nName: ${name}\nContact: ${contact}\nService: ${category}\nProject: ${project}\nDetails: ${description}\nBudget: ${budget || 'Not set yet'}`;
-    window.open(`https://wa.me/201202477813?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      ? `مرحباً ديغورا، أود مناقشة مشروع جديد.\n\nالاسم: ${name}\nبيانات التواصل: ${contact}\nالخدمة: ${serviceLabel}\nالمشروع: ${project}\nالتفاصيل: ${description}\nالميزانية: ${budget || 'لم تحدد بعد'}`
+      : `Hello DIGORA, I would like to discuss a new project.\n\nName: ${name}\nContact: ${contact}\nService: ${serviceLabel}\nProject: ${project}\nDetails: ${description}\nBudget: ${budget || 'Not set yet'}`;
+    const whatsappNumber = servicePhoneNumbers[selectedService.key];
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
     event.currentTarget.reset();
   };
@@ -372,7 +392,7 @@ function App() {
             <div className="filter-bar" data-reveal>{filters.map(([key, label]) => <button key={key} className={filter === key ? 'is-selected' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>
             <div className="portfolio-grid" key={filter}>
               {visibleProjects.map((project, index) => <article className={`project-card project-${project.tone}`} key={project.id} data-reveal style={{ transitionDelay: `${index * 70}ms` }}>
-                <div className="project-art"><div className="project-grid-lines" /><div className="project-mark">{project.mark}</div><div className="project-orb" /><span className="project-stamp">DG / 0{project.id}</span></div>
+                <div className="project-art"><div className="project-grid-lines" /><div className="project-mark">{project.mark}</div><div className="project-watermark" aria-hidden="true"><img src={logoPath} alt="" /></div><div className="project-orb" /><span className="project-stamp">DG / 0{project.id}</span></div>
                 <div className="project-info"><div><span className="project-demo">{t.work.demo}</span><h3>{language === 'en' ? project.title : project.arTitle}</h3><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><button className="round-arrow" aria-label={`${t.work.view}: ${project.title}`} onClick={() => scrollTo('contact')}><ArrowUpRight size={18} /></button></div>
               </article>)}
             </div>
@@ -393,7 +413,7 @@ function App() {
             <form className="project-form" onSubmit={handleFormSubmit} data-reveal>
               <div className="form-heading"><span>{t.contact.formTitle}</span><p>{t.contact.formBody}</p></div>
               <div className="form-grid"><label>{t.contact.name}<input name="name" placeholder={t.contact.namePlaceholder} required /></label><label>{t.contact.contact}<input name="contact" placeholder={t.contact.contactPlaceholder} required /></label></div>
-              <div className="form-grid"><label>{t.contact.category}<span className="select-wrap"><select name="category" defaultValue="" required><option value="" disabled>{t.contact.categoryPlaceholder}</option>{t.contact.options.map((option) => <option key={option}>{option}</option>)}</select><ChevronDown size={16} /></span></label><label>{t.contact.project}<input name="project" placeholder={t.contact.projectPlaceholder} required /></label></div>
+              <div className="form-grid"><label>{t.contact.category}<span className="select-wrap"><select name="category" defaultValue="" required><option value="" disabled>{t.contact.categoryPlaceholder}</option>{serviceOptions.map((option) => <option key={option.key} value={option.key}>{language === 'en' ? option.en : option.ar}</option>)}</select><ChevronDown size={16} /></span></label><label>{t.contact.project}<input name="project" placeholder={t.contact.projectPlaceholder} required /></label></div>
               <label>{t.contact.description}<textarea name="description" placeholder={t.contact.descriptionPlaceholder} rows={4} required /></label>
               <label>{t.contact.budget}<input name="budget" placeholder={t.contact.budgetPlaceholder} /></label>
               <button type="submit" className="submit-button"><span>{t.contact.send}</span><Send size={17} /></button>
